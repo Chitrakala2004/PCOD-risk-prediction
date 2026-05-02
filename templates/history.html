@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/history.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/dashboard.css')}}">
+    
+    <script src="{{url_for('static',filename='js/dashboard.js')}}" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+    <!-- Navbar -->
+     <nav class="navbar">
+        <div class="logo">
+            🩺 WomenCare
+        </div>
+        <!-- Hamburger Icon -->
+         <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+         </div>
+
+        <ul class="nav-links" id="navLinks">
+            
+                <li><a href="#">Home</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/prediction">Prediction</a></li>
+                <li class="active"><a href="/history">History/Report</a></li>
+                <li><a href="/care">Care Plan</a></li>
+                <li><a href="/feedback">Feedback</a></li>
+               
+                <!-- Mobile Only -->
+                <li class="mobile-only">
+                    <a href="/logout" onclick="logout()">Logout</a>
+                </li>
+        </ul>
+
+        <div class="hamburger" onclick="toggleMenu()"></div>
+
+        <div class="nav-right desktop-only">
+            <a href="/logout" class="logout" onclick="logout()">Logout</a>
+        </div>
+     </nav>
+
+
+<!-- Page Content -->
+<div class="container">
+    <h1>📄 Prediction History</h1>
+
+    {% if records|length > 0 %}
+    <div class="card chart-card" style="margin-bottom: 30px; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h2 style="text-align: center; color: #e91e63; margin-bottom: 10px;">📉 Your Risk Progress</h2>
+        <canvas id="progressChart" style="max-height: 250px; width: 100%;"></canvas>
+    </div>
+    {% endif %}
+
+    <div class="card history-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Age</th>
+                    <th>Height (cm)</th>
+                    <th>Weight (kg)</th>
+                    <th>Risk %</th>
+                    <th>Level</th>
+                    <th>Report</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for r in records %}
+            <tr>
+                <td>{{ r["date"] }}</td>
+                <td>{{ r["age"] }}</td>
+                <td>{{ r["height"] }}</td>
+                <td>{{ r["weight"] }}</td>
+                <td>{{ r["risk_percent"] }}%</td>
+
+                {% if r["risk_level"] == "Low" %}
+                    <td class="low">Low</td>
+                {% elif r["risk_level"] == "Medium" %}
+                    <td class="medium">Medium</td>
+                {% else %}
+                    <td class="high">High</td>
+                {% endif %}
+
+                <td>
+                    <a href="/download/{{ r['id'] }}" class="btn-link">Download PDF</a>
+                </td>
+
+            </tr>
+            {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+{% if records|length > 0 %}
+<script id="history-json" type="application/json">
+[
+    {% for r in records | reverse %}
+    { "date": "{{ r['date'] }}", "risk": {{ r['risk_percent'] | default(0) }} }{% if not loop.last %},{% endif %}
+    {% endfor %}
+]
+</script>
+{% endif %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const jsonElement = document.getElementById("history-json");
+    if (!jsonElement) return;
+    
+    try {
+        const historyData = JSON.parse(jsonElement.textContent);
+        if (historyData.length === 0) return;
+
+        const labels = historyData.map(d => d.date);
+        const dataPoints = historyData.map(d => d.risk);
+
+        const ctx = document.getElementById("progressChart").getContext("2d");
+        new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "PCOD Risk %",
+                    data: dataPoints,
+                    borderColor: "#e91e63",
+                    backgroundColor: "rgba(233, 30, 99, 0.2)",
+                    borderWidth: 3,
+                    pointBackgroundColor: "#ff4081",
+                    pointRadius: 5,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { 
+                        min: 0, 
+                        max: 100,
+                        title: { display: true, text: 'Risk Percentage (%)' }
+                    },
+                    x: {
+                        title: { display: true, text: 'Prediction Date' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    } catch (e) {
+        console.error("Error parsing history data:", e);
+    }
+});
+</script>
+
+</body>
+</html>

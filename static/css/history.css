@@ -1,0 +1,61 @@
+/* History Page */
+.history-card {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+thead {
+    background: #ff4f81;
+    color: white;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+}
+
+tbody tr:nth-child(even) {
+    background: #fff0f5;
+}
+
+.low {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+
+.medium {
+    color: #ff9800;
+    font-weight: bold;
+}
+
+.high {
+    color: #e91e63;
+    font-weight: bold;
+}
+
+/* Download button */
+.btn-link {
+    background: none;
+    border: none;
+    color: #ff4f81;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    th, td {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

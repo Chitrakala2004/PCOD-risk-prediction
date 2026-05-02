@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/about.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/dashboard.css')}}">
+    <script src="{{url_for('static',filename='js/dashboard.js')}}" defer></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            🩺 WomenCare
+        </div>
+        <!-- Hamburger Icon -->
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/home">Home</a></li>
+            <li class="active"><a href="/about">About Us</a></li>
+            <li><a href="/prediction">Prediction</a></li>
+            <li><a href="/history">History/Report</a></li>
+            <li><a href="/care">Care Plan</a></li>
+                <li><a href="/feedback">Feedback</a></li>
+
+            <!-- Mobile Only -->
+            <li class="mobile-only">
+                <a href="/logout" onclick="logout()">Logout</a>
+            </li>
+        </ul>
+
+        <div class="nav-right desktop-only">
+            <a href="/logout" class="logout" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="about-hero">
+        <div class="hero-content">
+            <h1>Empowering Women Through Early PCOD Awareness</h1>
+            <p>
+                WomenCare is a health-focused platform designed to help women
+                understand, monitor, and manage the risk of PCOD using technology.
+            </p>
+        </div>
+    </section>
+
+    <!-- ABOUT CONTENT -->
+    <div class="container">
+
+        <div class="about-main">
+
+            <!-- Text -->
+            <div class="about-text">
+                <h2>What is PCOD?</h2>
+                <p>
+                    Polycystic Ovarian Disease (PCOD) is a hormonal disorder that affects
+                    women during their reproductive years. It can lead to irregular periods,
+                    acne, excessive hair growth, weight gain, and fertility challenges.
+                </p>
+
+                <h2>Why WomenCare?</h2>
+                <p>
+                    WomenCare enables early awareness using ML-based risk prediction,
+                    visual reports, and personalized care plans.
+                </p>
+            </div>
+
+            <!-- Image -->
+            <div class="about-image">
+                <img src="{{url_for('static',filename='images/stethes.png')}}" alt="Women's Health">
+            </div>
+
+        </div>
+
+        <!-- FEATURES -->
+        <h2 class="section-title">Key Features</h2>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <h3>📊 Risk Prediction</h3>
+                <p>Estimate PCOD risk percentage using health and symptom data.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📈 Visual Reports</h3>
+                <p>Clear visualization of risk level for better understanding.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🗂 History Tracking</h3>
+                <p>Maintain past prediction records for monitoring progress.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>💗 Care Plans</h3>
+                <p>Receive lifestyle and wellness guidance based on risk level.</p>
+            </div>
+
+
+        </div>
+
+        <!-- MISSION -->
+        <div class="mission-box">
+            <h2>Our Mission</h2>
+            <p>
+                Promote women’s health through early PCOD detection,
+                preventive care, and informed decision-making.
+            </p>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

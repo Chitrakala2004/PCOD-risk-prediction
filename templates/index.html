@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login & Register</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+    <script src="{{url_for('static',filename='js/script.js')}}" defer></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" href="data:,">
+
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- Left Image Section -->
+        <div class="image-section">
+            <img src="{{url_for('static',filename='images/doctor.png')}}" alt="Women Health">
+            <h1>Women Health Care</h1>
+            <p>Your health, our priority</p>
+        </div>
+
+        <!-- Right Form Section -->
+        <div class="form-section">
+
+            <!-- Login -->
+            <div class="card">
+                <h2>🔐 Login</h2>
+
+                <form method="POST" action="/login">
+
+                    <div class="input-box">
+                        <input type="text" name="username" id="loginUsername" placeholder="Username" required>
+                    </div>
+
+                    <div class="input-box">
+                        <input type="password" name="password" id="loginPass" placeholder="Password" required>
+                        <i class="fa-solid fa-eye" onclick="togglePassword('loginPass', this)"></i>
+                    </div>
+
+                    <div class="options">
+                        <label>
+                            <input type="checkbox" name="remember"> Remember Me
+                        </label>
+                        <a href="#" class="forgot">Forgot Password?</a>
+                    </div>
+
+                    <button type="button" id="loginBtn">Login</button>
+                </form>
+            </div>
+
+
+            <!-- Register -->
+            <div class="card">
+                <h2>📝 Register</h2>
+
+                <form method="POST" action="/register">
+
+                    <div class="input-box">
+                        <input type="text" name="username" id="regUsername" placeholder="Username" required>
+                    </div>
+
+                    <div class="input-box">
+                        <input type="email" name="email" id="regEmail" placeholder="Email" required>
+                    </div>
+
+                    <div class="input-box">
+                        <input type="password" name="password" id="registerPass" placeholder="Password" required>
+                        <i class="fa-solid fa-eye" onclick="togglePassword('registerPass', this)"></i>
+                    </div>
+
+                    <button type="button" id="registerBtn">Create Account</button>
+                </form>
+            </div>
+
+        </div>
+
+</body>
+
+</html>

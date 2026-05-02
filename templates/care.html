@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Care Plan</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/care.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">🩺 WomenCare</div>
+
+    <!-- Hamburger -->
+    <div class="menu-toggle" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/home">Home</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/prediction">Prediction</a></li>
+        <li><a href="/history">History/Report</a></li>
+        <li class="active"><a href="/care">Care Plan</a></li>
+                <li><a href="/feedback">Feedback</a></li>
+
+        <!-- Mobile Only -->
+        <li class="mobile-only">
+            <a href="/logout" onclick="logout()">Logout</a>
+        </li>
+    </ul>
+
+    <div class="hamburger" onclick="toggleMenu()"></div>
+    
+    <div class="nav-right desktop-only">
+        <a href="/logout" class="logout" onclick="logout()">Logout</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="care-hero">
+    <h1>📅 Your Personalized Care Plan</h1>
+    <p>Based on your latest PCOD risk prediction</p>
+</section>
+
+<!-- CONTENT -->
+<div class="container">
+
+{% if not risk %}
+    <p class="no-data">⚠️ Please do a prediction first to view your care plan.</p>
+
+{% else %}
+    <h2 class="risk-title">
+        Risk Level:
+        <span class="{{ risk|lower }}">{{ risk }}</span>
+        ({{ percent }}%)
+    </h2>
+
+    <div class="care-grid" style="grid-template-columns: 1fr; max-width: 800px; margin: auto; gap: 20px;">
+        
+        <!-- Personalized Plan (Always display if available) -->
+        {% if care_list %}
+        <div class="care-card {{ risk|lower }}" style="padding: 30px;">
+            <h3>✨ Your Personalized Action Plan</h3>
+            <ul style="text-align: left; padding-left: 20px; font-size: 1.1em; line-height: 1.6;">
+                {% for item in care_list %}
+                <li style="margin-bottom: 15px;">{{ item }}</li>
+                {% endfor %}
+            </ul>
+            <p style="margin-top: 10px; font-style: italic;">* This plan was uniquely generated based on your specific PCOD indicators.</p>
+        </div>
+        {% endif %}
+
+        <!-- Diet, Lifestyle, or Gynecologist Suggestion based on Risk Level -->
+        {% if risk == "Low" or risk == "Medium" %}
+        <div class="care-card {{ risk|lower }}" style="padding: 30px;">
+            <h3>🥗 General Diet & Lifestyle Modifications</h3>
+            <div style="text-align: left; font-size: 1.1em; line-height: 1.6;">
+                <p><strong>Nutrition & Diet Plan:</strong></p>
+                <ul>
+                    <li>Consume high-fiber foods like oats, beans, legumes, and dark leafy greens.</li>
+                    <li>Avoid refined carbohydrates, sugary drinks, and highly processed junk foods.</li>
+                    <li>Select lean proteins like fish, tofu, and chicken to manage insulin resistance.</li>
+                    <li>Include anti-inflammatory foods (e.g., tomatoes, walnuts, olive oil).</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Lifestyle & Habit Changes:</strong></p>
+                <ul>
+                    <li>Target 30-45 minutes of daily exercise like brisk walking, yoga, or cycling.</li>
+                    <li>Sleep at least 7-8 hours uninterrupted to help regulate cortisol and hormones.</li>
+                    <li>Actively manage stress with meditation, deep breathing, or hobbies.</li>
+                </ul>
+            </div>
+        </div>
+        
+        {% elif risk == "High" %}
+        <div class="care-card high" style="padding: 30px;">
+            <h3>🏥 Medical Consultation Highly Recommended</h3>
+            <div style="text-align: left; font-size: 1.1em; line-height: 1.6;">
+                <p>Since your predicted risk level is <strong>High</strong>, relying strictly on lifestyle changes is not sufficient. 
+                   It is strongly recommended that you consult a Gynecologist for a proper diagnosis, lab tests (like blood hormone panels or an ultrasound), and potentially prescribed medications.</p>
+                
+                <div style="margin-top: 25px; text-align: center; padding: 20px; background: #fff5f8; border-radius: 10px;">
+                    <p style="margin-bottom: 15px; font-weight: bold; color: #333;">Would you like to find a Gynecologist near you?</p>
+                    <button onclick="findNearbyGynecologist()" style="background-color: #e91e63; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-size: 1em; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        <i class="fa-solid fa-location-dot"></i> Find Nearby Gynecologist
+                    </button>
+                    <p id="geo-status" style="margin-top: 10px; font-size: 0.9em; color: #666;"></p>
+                </div>
+            </div>
+        </div>
+        
+        <script>
+            function findNearbyGynecologist() {
+                const statusText = document.getElementById("geo-status");
+                
+                // Check if browser supports geolocation
+                if (!navigator.geolocation) {
+                    statusText.innerText = "Geolocation is not supported by your browser. Opening general search...";
+                    setTimeout(() => {
+                        window.open("https://www.google.com/maps/search/gynecologist+near+me", "_blank");
+                        statusText.innerText = "";
+                    }, 1500);
+                    return;
+                }
+
+                statusText.innerText = "Locating nearby hospitals... Please click 'Allow' if prompted for location access.";
+                
+                // Get user's current position
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        statusText.innerText = "Location found! Redirecting to Google Maps...";
+                        
+                        setTimeout(() => {
+                            // Opens Google maps searching for gynecologist at user's exact coordinates
+                            const mapUrl = `https://www.google.com/maps/search/gynecologist+hospital/@${lat},${lng},13z`;
+                            window.open(mapUrl, "_blank");
+                            statusText.innerText = "";
+                        }, 1000);
+                    },
+                    (error) => {
+                        console.error("Geolocation Error:", error);
+                        statusText.innerText = "Unable to retrieve your location. Opening general search instead...";
+                        setTimeout(() => {
+                            // Fallback to general text search if user denies location or it fails
+                            window.open("https://www.google.com/maps/search/gynecologist+near+me", "_blank");
+                            statusText.innerText = "";
+                        }, 1500);
+                    }
+                );
+            }
+        </script>
+        {% endif %}
+    </div>
+{% endif %}
+
+</div>
+
+</body>
+</html>

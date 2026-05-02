@@ -1,0 +1,122 @@
+/* ---------------- HERO SECTION ---------------- */
+.feedback-hero {
+    background: linear-gradient(135deg, #e91e63, #ff4081);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 0 0 40px 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+}
+
+.feedback-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.feedback-hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* ---------------- FEEDBACK FORM ---------------- */
+.container {
+    width: 90%;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+
+.feedback-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.feedback-card h2 {
+    color: #e91e63;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: #e91e63;
+    outline: none;
+    box-shadow: 0 0 5px rgba(233,30,99,0.3);
+}
+
+button#submitFeedback {
+    width: 100%;
+    background: #e91e63;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+button#submitFeedback:hover {
+    background: #d81b60;
+}
+
+.success-msg {
+    color: #28a745;
+    background: #d4edda;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.error-msg {
+    color: #dc3545;
+    background: #f8d7da;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* ---------------- STAR RATING ---------------- */
+.star-rating {
+    display: flex;
+    gap: 8px;
+    font-size: 2rem;
+    color: #ccc;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.star-rating i {
+    transition: color 0.2s ease-in-out, transform 0.2s ease;
+}
+
+.star-rating i:hover {
+    transform: scale(1.1);
+}
+
+.star-rating i.active {
+    color: #ffca28; /* Golden Star */
+}

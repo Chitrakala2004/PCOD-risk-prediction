@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/dashboard.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/home.css')}}">   
+    <script src="{{url_for('static',filename='js/dashboard.js')}}" defer></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+     <nav class="navbar">
+        <div class="logo">
+            🩺 WomenCare
+        </div>
+        <!-- Hamburger Icon -->
+         <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+         </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li class="active">
+                <a href="/home">Home</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/prediction">Prediction</a></li>
+                <li><a href="/history">History/Report</a></li>
+                <li><a href="/care">Care Plan</a></li>
+                <li><a href="/feedback">Feedback</a></li>
+                
+                <!-- Mobile Only -->
+                <li class="mobile-only">
+                    <a href="/logout" onclick="logout()">Logout</a>
+                </li>
+        </ul>
+
+        <div class="nav-right desktop-only">
+        <a href="/logout" class="logout" onclick="logout()">Logout</a>
+    </div>
+</nav>
+
+     <!-- Main Content-->
+      <section class="home">
+        <!-- Hero Section -->
+         <div class="hero">
+            <div class="hero-text">
+                <h1>Welcome to WomenCare</h1>
+                <p>
+                    A smart health assistant to predict PCOD risk, track history,
+                    and follow a personalized care plan.
+                </p>
+                <a href="/prediction">
+                    <button type="button" id="startPrediction">🔍 Start Prediction</button>
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img src="{{url_for('static',filename='images/home.png')}}" alt="hero image">
+            </div>
+         </div>
+
+         <!-- Quick Access Cards -->
+          <div class="cards">
+            <div class="card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>PCOD Risk Prediction</h3>
+                <p>Check your PCOD risk based on health parameters.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-file-medical"></i>
+                <h3>History/Report</h3>
+                <p>View your past predictions and download reports.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h3>Care Plan</h3>
+                <p>Personalized diet, exercise, and lifestyle guidance.</p>
+            </div>
+          </div>
+
+          <!-- Health Tips -->
+           <div class="tips">
+            <h2>Daily Health Tips</h2>
+            <ul>
+                <li>🥗 Maintain a balanced diet with low sugar intake</li>
+                <li>🏃 Exercise at least 30 minutes daily</li>
+                <li>😴 Get proper sleep to regulate hormones</li>
+                <li>🧘 Reduce stress with yoga and meditation</li>
+            </ul>
+           </div>
+      </section>
+
+      <script src="{{url_for('static', filename='js/script.js')}}" defer></script>
+    
+</body>
+</html>

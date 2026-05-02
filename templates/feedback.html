@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/feedback.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/feedback.js') }}" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">🩺 WomenCare</div>
+
+    <!-- Hamburger -->
+    <div class="menu-toggle" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/home">Home</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/prediction">Prediction</a></li>
+        <li><a href="/history">History/Report</a></li>
+        <li><a href="/care">Care Plan</a></li>
+        <li class="active"><a href="/feedback">Feedback</a></li>
+
+        <!-- Mobile Only -->
+        <li class="mobile-only">
+            <a href="/logout" onclick="logout()">Logout</a>
+        </li>
+    </ul>
+    
+    <div class="nav-right desktop-only">
+        <a href="/logout" class="logout" onclick="logout()">Logout</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="feedback-hero">
+    <h1>📝 We Value Your Feedback</h1>
+    <p>Help us improve WomenCare by providing your valuable feedback.</p>
+</section>
+
+<!-- CONTENT -->
+<div class="container">
+    <div class="feedback-card">
+        <h2>Submit Your Feedback</h2>
+        <form id="feedbackForm">
+            <div class="input-group">
+                <label>Rating (1 to 5):</label>
+                <div class="star-rating" id="starRating">
+                    <i class="fa-regular fa-star" data-value="1"></i>
+                    <i class="fa-regular fa-star" data-value="2"></i>
+                    <i class="fa-regular fa-star" data-value="3"></i>
+                    <i class="fa-regular fa-star" data-value="4"></i>
+                    <i class="fa-regular fa-star" data-value="5"></i>
+                </div>
+                <input type="hidden" id="rating" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="comments">Comments:</label>
+                <textarea id="comments" rows="5" placeholder="Share your experience or suggestions..." required></textarea>
+            </div>
+
+            <button type="submit" id="submitFeedback">Submit Feedback</button>
+        </form>
+        <div id="feedbackMessage" style="display: none; margin-top: 15px; font-weight: bold; text-align: center;"></div>
+    </div>
+</div>
+
+</body>
+</html>

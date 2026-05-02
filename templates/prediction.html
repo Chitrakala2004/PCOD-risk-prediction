@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCOD Prediction</title>
+
+    <link rel="stylesheet" href="{{url_for('static',filename='css/prediction.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/dashboard.css')}}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/prediction.js') }}" defer></script>
+    <script src="{{url_for('static',filename='js/dashboard.js')}}" defer></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🩺 WomenCare</div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/home">Home</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li class="active"><a href="/prediction">Prediction</a></li>
+        <li><a href="/history">History/Report</a></li>
+        <li><a href="/care">Care Plan</a></li>
+                <li><a href="/feedback">Feedback</a></li>
+        <li class="mobile-only">
+            <a href="/logout" onclick="logout()">Logout</a></li>
+    </ul>
+
+    <div class="nav-right desktop-only">
+        <a href="/logout" class="logout" onclick="logout()">Logout</a>
+    </div>
+</nav>
+
+<section class="prediction">
+    <h1>PCOD Risk Prediction</h1>
+
+    <div class="prediction-container">
+
+        <!-- FORM -->
+        <div class="form-card">
+            <h2>Health Details</h2>
+
+            <label>Age</label>
+            <input type="number" id="age" min="10" max="100" required>
+
+            <label>Height (cm)</label>
+            <input type="number" id="height" min="50" max="250" required>
+
+            <label>Weight (kg)</label>
+            <input type="number" id="weight" min="10" max="300" required>
+
+            <label>Irregular Periods</label>
+            <select id="cycle">
+                <option value="0">Regular</option>
+                <option value="1">Irregular</option>
+            </select>
+
+            <label>Cycle length(days)</label>
+            <input type="number" id="cycle_length" min="10" max="100" required>
+
+            <label>Weight Gain</label>
+            <select id="weight_gain">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Excess Hair Growth</label>
+            <select id="hair_growth">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Skin Darkening</label>
+            <select id="skin_darkening">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Hair Loss</label>
+            <select id="hair_loss">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Pimples</label>
+            <select id="pimples">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Fast Food Consumptions</label>
+            <select id="fast_food">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Regular Exercise</label>
+            <select id="exercise">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <!-- <label>Family History</label>
+            <select id="family_history">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select> -->
+
+            <button type="button" onclick="predict()">Predict Risk</button>
+        </div>
+
+        <!-- RESULT -->
+        <div class="result-card">
+            <h2>Prediction Result</h2>
+            <p><strong>BMI:</strong> <span id="bmiValue">--</span></p>
+            <h3 id="riskText">Risk: --%</h3>
+            <p><strong>Explanation:</strong></p>
+            <p id="riskExplanation">--</p>
+            <canvas id="riskChart"></canvas>
+            
+            <div id="actionButtons" style="display: none; margin-top: 15px; text-align: center; flex-direction: column; gap: 10px; align-items: center;">
+                <a href="/care" class="btn-link" style="display: inline-block; padding: 10px 15px; background: #e91e63; color: white; text-decoration: none; border-radius: 5px; width: 80%;">View Personalized Care Plan</a>
+                <a id="gynacButton" href="https://www.google.com/maps/search/gynecologist+near+me" target="_blank" style="display: none; padding: 10px 15px; background: #c62828; color: white; text-decoration: none; border-radius: 5px; width: 80%;">📍 Find Gynecologist Near You</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>
